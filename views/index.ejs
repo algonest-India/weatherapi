@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather App</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>🌤️ Weather App</h1>
+      <p>Get current weather information for any city</p>
+    </header>
+
+    <div class="search-section">
+      <form method="POST" action="/search" class="search-form">
+        <div class="form-group">
+          <input 
+            type="text" 
+            name="city" 
+            placeholder="Enter city name..." 
+            value="<%= city %>" 
+            class="search-input"
+            required
+          >
+          <button type="submit" class="search-btn">Search</button>
+        </div>
+      </form>
+    </div>
+
+    <% if (error) { %>
+      <div class="error-message">
+        ⚠️ <%= error %>
+      </div>
+    <% } %>
+
+    <% if (weather) { %>
+      <div class="weather-card">
+        <div class="weather-header">
+          <h2><%= weather.location.name %>, <%= weather.location.country %></h2>
+          <p class="weather-region"><%= weather.location.region %></p>
+        </div>
+
+        <div class="weather-main">
+          <div class="temperature">
+            <span class="temp"><%= weather.current.temp_c %>°C</span>
+            <span class="temp-f">(<%= weather.current.temp_f %>°F)</span>
+          </div>
+          <img src="https:<%= weather.current.condition.icon %>" alt="<%= weather.current.condition.text %>" class="weather-icon">
+        </div>
+
+        <div class="weather-condition">
+          <p class="condition-text"><%= weather.current.condition.text %></p>
+        </div>
+
+        <div class="weather-details">
+          <div class="detail-item">
+            <span class="detail-label">Feels Like</span>
+            <span class="detail-value"><%= weather.current.feelslike_c %>°C</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Humidity</span>
+            <span class="detail-value"><%= weather.current.humidity %>%</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Wind Speed</span>
+            <span class="detail-value"><%= weather.current.wind_kph %> km/h</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Pressure</span>
+            <span class="detail-value"><%= weather.current.pressure_mb %> mb</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">Visibility</span>
+            <span class="detail-value"><%= weather.current.vis_km %> km</span>
+          </div>
+          <div class="detail-item">
+            <span class="detail-label">UV Index</span>
+            <span class="detail-value"><%= weather.current.uv %></span>
+          </div>
+        </div>
+
+        <% if (weather.current.air_quality) { %>
+          <div class="air-quality">
+            <h3>Air Quality</h3>
+            <div class="aq-details">
+              <div class="aq-item">
+                <span class="aq-label">PM2.5</span>
+                <span class="aq-value"><%= (weather.current.air_quality.pm2_5).toFixed(2) %> µg/m³</span>
+              </div>
+              <div class="aq-item">
+                <span class="aq-label">PM10</span>
+                <span class="aq-value"><%= (weather.current.air_quality.pm10).toFixed(2) %> µg/m³</span>
+              </div>
+            </div>
+          </div>
+        <% } %>
+
+        <div class="weather-footer">
+          <p>Last updated: <%= weather.current.last_updated %></p>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</body>
+</html>
