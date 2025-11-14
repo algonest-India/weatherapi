@@ -1,6 +1,6 @@
-const express = require('express');
+import express from 'express';
+import { getWeather, searchCities } from '../controllers/weatherController.js';
 const router = express.Router();
-const { getWeather, searchCities } = require('../controllers/weatherController');
 
 // Home page
 router.get('/', (req, res) => {
@@ -53,4 +53,4 @@ router.get('/api/weather/:city', async (req, res) => {
   }
 });
 
-module.exports = router;
+export default router;

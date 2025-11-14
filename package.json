@@ -1,6 +1,7 @@
 {
   "name": "weatherapi-app",
   "version": "1.0.0",
+  "type": "module",
   "description": "Weather app using Express, EJS and weatherapi.com",
   "main": "app.js",
   "scripts": {

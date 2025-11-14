@@ -1,9 +1,9 @@
-const axios = require('axios');
+import axios from 'axios';
 
 const API_KEY = process.env.WEATHER_API_KEY;
 const BASE_URL = 'https://api.weatherapi.com/v1/current.json';
 
-const getWeather = async (city) => {
+export const getWeather = async (city) => {
   try {
     const response = await axios.get(BASE_URL, {
       params: {
@@ -18,7 +18,7 @@ const getWeather = async (city) => {
   }
 };
 
-const searchCities = async (query) => {
+export const searchCities = async (query) => {
   try {
     const response = await axios.get('https://api.weatherapi.com/v1/current.json', {
       params: {
@@ -30,9 +30,4 @@ const searchCities = async (query) => {
   } catch (error) {
     throw new Error('City not found');
   }
-};
-
-module.exports = {
-  getWeather,
-  searchCities
 };
