@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Configuration constants
-const BASE_URL = 'https://api.weatherapi.com/v1/current.json';
+const BASE_URL = 'https://api.weatherapi.com/v1/current.json1';
 const API_TIMEOUT = 10000; // 10 seconds
 
 /**
@@ -78,7 +78,7 @@ export const getWeather = async (city) => {
     return response.data;
   } catch (error) {
     // Handle different types of errors
-    if (error.code === 'ECONNABORTED') {
+    if (error.code === 'e') {
       throw new Error('Request timeout. Please try again.');
     }
     
